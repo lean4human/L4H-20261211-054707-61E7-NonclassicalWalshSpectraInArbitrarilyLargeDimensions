@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054707-61E7-NonclassicalWalshSpectraInArbitrarilyLargeDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $N\\in\\mathbb N$, does there exist an even integer $n>N$ and a quadratic almost perfect nonlinear (APN) map $F\\colon\\mathbb F_2^n\\to\\mathbb F_2^n$ with nonclassical Walsh spectrum? Equivalently, can one find such a map in arbitrarily large even dimensions whose associated partition of the nonzero input vectors contains a part of dimension at least four?",
+          "title": "Quadratic APN maps with nonclassical Walsh spectra in arbitrarily large dimensions",
+          "value": "This question asks whether the classical amplitude distribution can be departed from in unbounded even dimension for quadratic almost perfect nonlinear maps. In the associated vector space partition, such a departure is witnessed by a component radical of dimension at least four."
+        },
+        "zh": {
+          "statement": "对每个 $N\\in\\mathbb N$，是否都存在偶数维数 $n>N$ 和一个二次几乎完美非线性（APN）映射 $F\\colon\\mathbb F_2^n\\to\\mathbb F_2^n$，使其沃尔什谱为非经典谱？等价地，能否在任意大的偶数维中找到这样的映射，使其关联的非零输入向量分割中至少有一个部分的维数不小于四？",
+          "title": "任意大偶数维中具有非经典沃尔什谱的二次 APN 映射",
+          "value": "本题询问任意大的偶数维中是否存在具有非经典振幅分布的二次几乎完美非线性映射。分量根空间中只要有一个维数至少为四，就能判定该映射具有非经典谱。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sophie Hannah Bénéteau",
+          "Nicolas Goluboff",
+          "Lukas Kölsch",
+          "Divyesh Vaghasiya"
+        ],
+        "locator": "Section Six, page fourteen, the unnumbered paragraph immediately following Open Problem Six dot Four.",
+        "path": "README.md",
+        "prior_credit": "Bénéteau, Goluboff, Kölsch, and Vaghasiya record the question as well known and give its equivalent formulation using vector space partitions. The cited passage leaves the earliest formulation unspecified.",
+        "revision": "45e22e9f3a1adf1d936b3950d7882166590b2632",
+        "sha256": "8870c2f4396ef8c88d3572a1258e1676a4d3a1f99ce94398307452c011b8df57"
+      },
+      "state": "preparing",
+      "target_digest": "50bb5a58c1be728dca1f4546af257c73555a68f38cfa7617688af4432fde5848"
+    }
+  }
 }
