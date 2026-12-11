@@ -24,6 +24,30 @@
           "value": "本题询问任意大的偶数维中是否存在具有非经典振幅分布的二次几乎完美非线性映射。分量根空间中只要有一个维数至少为四，就能判定该映射具有非经典谱。"
         }
       },
+      "review": {
+        "boundary_cases": "Strict inequality makes the dimension positive even at the zero threshold. The APN test excludes the zero direction, and the witness excludes the zero component. Dimension below four cannot satisfy the radical size condition.",
+        "correspondence": {
+          "conclusion": "For every natural threshold a qualifying map exists in a strictly greater even dimension and has a nonzero component whose radical contains at least sixteen vectors.",
+          "correspondence": "Even-dimensional positive partition parts have dimension at least two. A part of dimension at least four is equivalent to a departure from the classical amplitude distribution, by the amplitude and packing results.",
+          "definitions": "Page one gives differential uniformity, scalar components and Walsh amplitudes. The quadratic convention and the associated polar radical are rendered using bilinear maps and linear functionals over the field of two elements.",
+          "hypotheses": "Use self-maps on even-dimensional binary spaces. All derivative fibers in nonzero directions have at most two inputs, and the normalized polarization is bilinear.",
+          "reviewer": "site-review-Y0GWPWaOOCuu7XAYANek0SDFnE2rl5sx74k8Z7ts10c",
+          "scope": "The proposition records the positive existence direction of the independent infinite-family question. A negative solution would negate this same unbounded existence claim.",
+          "source_statement": "Section Six, page fourteen, immediately after Open Problem Six dot Four, asks for an infinite family of quadratic APN maps with nonclassical Walsh spectrum."
+        },
+        "dependencies": "Source justification uses Definitions One dot One through One dot Three, Example One dot Four, Theorems Two dot Three and Two dot Four, Corollary Two dot Seven and the packing count in Theorem Two dot Eight. The frozen statement imports Mathlib.",
+        "domains": "The map acts from a finite-dimensional vector space over the field of two elements to itself. The component index is in the dual of the codomain.",
+        "evidence": {
+          "audit_sha256": "1a548d2853e5d481d2dd9435d4b6334109722c36be0145d85eb422e0c50b1d29",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f997840acd50ff363f936bbee3ee27c5e06a5cac2142375ee32884558a35ff37"
+        },
+        "nonvacuity": "Even dimensions are unbounded and each dimension supports finitely many self-maps. The source lists fixed-dimensional nonclassical examples, so the open requirement is the availability of witnesses beyond every threshold.",
+        "preparer": "site-publication-45e22e9f3a1adf1d936b3950d7882166590b2632",
+        "reviewer": "site-review-Y0GWPWaOOCuu7XAYANek0SDFnE2rl5sx74k8Z7ts10c",
+        "source_sha256": "8870c2f4396ef8c88d3572a1258e1676a4d3a1f99ce94398307452c011b8df57",
+        "target_digest": "50bb5a58c1be728dca1f4546af257c73555a68f38cfa7617688af4432fde5848"
+      },
       "source": {
         "authors": [
           "Sophie Hannah Bénéteau",
@@ -37,7 +61,7 @@
         "revision": "45e22e9f3a1adf1d936b3950d7882166590b2632",
         "sha256": "8870c2f4396ef8c88d3572a1258e1676a4d3a1f99ce94398307452c011b8df57"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "50bb5a58c1be728dca1f4546af257c73555a68f38cfa7617688af4432fde5848"
     }
   }
