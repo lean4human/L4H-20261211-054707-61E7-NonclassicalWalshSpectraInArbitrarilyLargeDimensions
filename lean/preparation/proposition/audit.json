@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A threshold of zero still requires positive even dimension. No witness is required in any particular dimension, and odd dimensions are outside the even-dimensional formulation of the paper.",
+      "clause": "unbounded-even-dimension",
+      "conclusion": "Witnesses occur in an unbounded set of even dimensions. Every finite collection of dimensions supports only finitely many maps, so an infinite family has unbounded dimensions and conversely.",
+      "definitions": "The dependent space is the vector space of binary coordinate tuples of length twice the chosen natural number. The same space is the domain and codomain of the map.",
+      "dependencies": "Finiteness of the set of self-maps in each fixed dimension gives the equivalence with an infinite family. The opening of Section Four and Remark Two dot Five give the even and odd dimensional context.",
+      "hypotheses": "The chosen dimension is strictly greater than the given threshold. The remaining conjuncts impose the quadratic, differential and spectral conditions on the same map.",
+      "nonvacuity": "For each natural threshold an even dimension strictly above it is available. The existence of a map with the required properties in a suitable dimension remains the research question.",
+      "quantifiers": "Every natural threshold is followed by a choice of an even dimension and a map in that dimension. Both choices may depend on the threshold.",
+      "scope_and_credit": "The unnamed paragraph after Open Problem Six dot Four on page fourteen directly asks for the infinite family. It identifies the question as well known and gives no first proposer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term makes the polarization vanish when either argument is zero. In characteristic two the diagonal also vanishes, as needed for the alternating scalar forms.",
+      "clause": "quadratic-polarization",
+      "conclusion": "Every coordinate of the normalized polarization is bilinear exactly when the corresponding coordinate of the map is a quadratic form plus an affine function.",
+      "definitions": "The curried linear map type expresses linearity in each argument over the field of two elements. The normalized polarization includes the constant value of the original map.",
+      "dependencies": "Use the Boolean multilinear representation in the standard basis. Products of distinct coordinates polarize to bilinear forms. Two maps with the same polarization differ by an affine map.",
+      "hypotheses": "The map has equal binary input and output spaces. Quadraticity means that all components have Boolean degree at most two, as in the text following Definition One dot Two.",
+      "nonvacuity": "The bilinear witness is determined by its equality for all input pairs. The quadratic degree convention permits affine terms, and the other conjuncts still require APN and a large radical.",
+      "quantifiers": "A single bilinear map is chosen with the given map. Its equality to the polarization is required for every pair of binary input vectors.",
+      "scope_and_credit": "This translates the quadraticity convention of Bénéteau, Goluboff, Kölsch and Vaghasiya on page one. It fixes the map class used for their recorded question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero directions are excluded. Empty fibers satisfy the bound, and each nonempty fiber contains the two distinct points obtained from an input and its translate by the direction.",
+      "clause": "apn-differential-fibers",
+      "conclusion": "Every such fiber has at most two points. In positive dimension this is equivalent to the maximum fiber size being exactly two in Definition One dot One.",
+      "definitions": "The subtype counts exactly the inputs whose difference in the specified direction equals the specified output. Its natural cardinal is finite because the input space is finite.",
+      "dependencies": "Definition One dot One gives differential uniformity. In a nonzero direction translation by that direction is a fixed point free involution on each derivative fiber.",
+      "hypotheses": "The direction is nonzero and the input group has characteristic two. The quantified output ranges over the entire codomain, including outputs with empty fibers.",
+      "nonvacuity": "Positive dimension supplies a nonzero direction. Taking the derivative at any input supplies a nonempty fiber and yields a maximum of at least two.",
+      "quantifiers": "The bound holds in every nonzero input direction and for every binary output vector, for the same map chosen in the dimension clause.",
+      "scope_and_credit": "The differential uniformity definition on page one supplies the APN hypothesis for the four authors’ recorded question in Section Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-dimensional radicals contribute bent components and no positive partition part. Two-dimensional radicals contribute three nonzero vectors each. The cardinal threshold counts zero as one of the sixteen vectors.",
+      "clause": "nonclassical-component-radical",
+      "conclusion": "A binary radical has at least sixteen vectors exactly when its dimension is at least four. This is equivalent to the associated partition failing to be a two spread and hence to the spectrum being nonclassical.",
+      "definitions": "The standard binary dot product represents every output functional by one component index. For a direction in the radical the scalar derivative is constant, giving the paper’s associated subspace.",
+      "dependencies": "Theorems Two dot Three and Two dot Four identify the partition and determine the amplitude from radical dimension. Corollary Two dot Seven gives even dimensions, and the packing count gives the classical multiplicities when all parts have dimension two.",
+      "hypotheses": "The map is quadratic and APN, and the input dimension is even. The functional is nonzero, so the radical of the trivial component cannot serve as the witness.",
+      "nonvacuity": "The radical threshold forces dimension at least four. In the paper’s discussion after Theorem Four dot Five, known dimension-eight examples already have a component with a four-dimensional radical.",
+      "quantifiers": "One nonzero output functional is sufficient for the chosen map. Membership in its radical requires the polarized component to vanish against every input vector.",
+      "scope_and_credit": "Example One dot Four defines the classical distribution. The paper gives the partition equivalence in the final question of Section Six. The dimension-eight partition exclusion recorded under Open Problem Six dot Three is a separate claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f997840acd50ff363f936bbee3ee27c5e06a5cac2142375ee32884558a35ff37",
+  "repository": "lean4human/L4H-20261211-054707-61E7-NonclassicalWalshSpectraInArbitrarilyLargeDimensions",
+  "reviewer_operation": "site-review-Y0GWPWaOOCuu7XAYANek0SDFnE2rl5sx74k8Z7ts10c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The unnumbered paragraph on page fourteen explicitly asks for an infinite family of quadratic almost perfect nonlinear self-maps with nonclassical Walsh spectrum. The opening of Section Four sets the even-dimensional family context, and Remark Two dot Five records the fixed odd-dimensional spectrum. Every fixed dimension has finitely many self-maps, so the infinite-family condition is equivalent to existence beyond every natural threshold. The partition and amplitude results identify nonclassicality with a positive radical of dimension at least four, equivalent to at least sixteen vectors in that radical. The target preserves the quadraticity and APN requirements on the same map and uses the positive existence direction.",
+  "source_digest": "8870c2f4396ef8c88d3572a1258e1676a4d3a1f99ce94398307452c011b8df57",
+  "target_id": "proposition"
+}

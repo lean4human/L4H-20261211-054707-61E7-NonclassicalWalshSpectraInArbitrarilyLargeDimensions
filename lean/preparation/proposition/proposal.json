@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $N\\in\\mathbb N$, does there exist an even integer $n>N$ and a quadratic almost perfect nonlinear (APN) map $F\\colon\\mathbb F_2^n\\to\\mathbb F_2^n$ with nonclassical Walsh spectrum?",
+      "id": "unbounded-even-dimension",
+      "lean_fragment": "∀ N : ℕ, ∃ k : ℕ, N < 2 * k ∧\n    (let V := Fin (2 * k) → ZMod 2\n     ∃ (F : V → V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $F$ is quadratic if its components have Boolean degree at most two, equivalently if $B_F(x,y)=F(x+y)+F(x)+F(y)+F(0)$ is bilinear.",
+      "id": "quadratic-polarization",
+      "lean_fragment": "B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] V),\n       (∀ x y : V, B x y = F (x + y) + F x + F y + F 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map is APN if $\\lvert\\{x\\in V:F(x+a)+F(x)=z\\}\\rvert\\le 2$ for every $a\\in V\\setminus\\{0\\}$ and every $z\\in V$.",
+      "id": "apn-differential-fibers",
+      "lean_fragment": "(∀ a : V, a ≠ 0 → ∀ z : V,\n         Nat.card {x : V // F (x + a) + F x = z} ≤ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $b\\ne 0$, the polar radical is $R_b=\\{a\\in V:\\forall x\\in V,\\ b\\cdot B_F(a,x)=0\\}$. The nonzero vectors of the positive-dimensional radicals partition $V\\setminus\\{0\\}$. Each radical has even dimension and $A_F(b)=2^{(n+\\dim R_b)/2}$. When every part has dimension two, counting the nonzero vectors gives the classical amplitude counts. Thus nonclassicality is equivalent to $\\dim R_b\\ge 4$ for some $b\\ne 0$, or equivalently $\\lvert R_b\\rvert\\ge 16$ for that component.",
+      "id": "nonclassical-component-radical",
+      "lean_fragment": "∃ b : V →ₗ[ZMod 2] ZMod 2, b ≠ 0 ∧\n         16 ≤ Nat.card {a : V // ∀ x : V, b (B a x) = 0}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-45e22e9f3a1adf1d936b3950d7882166590b2632",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the question with differential fibers, bilinear polarization and one nonzero component whose polar radical has at least sixteen vectors. This is the radical criterion for a nonclassical spectrum.",
+      "credit": "Sophie Hannah Bénéteau, Nicolas Goluboff, Lukas Kölsch and Divyesh Vaghasiya state the question and give the equivalent partition formulation on page fourteen of the cited version. They describe it as a well known question and give no first proposer there.",
+      "motivation": "The paper reports that the known infinite families of quadratic almost perfect nonlinear maps in even dimensions have the classical Walsh spectrum. The existence of an infinite family with a different spectrum asks whether that pattern can be broken in unbounded dimension.",
+      "statement": "For every $N\\in\\mathbb N$, does there exist an even integer $n>N$ and a quadratic almost perfect nonlinear (APN) map $F\\colon\\mathbb F_2^n\\to\\mathbb F_2^n$ with nonclassical Walsh spectrum? Equivalently, can one find such a map in arbitrarily large even dimensions whose associated partition of the nonzero input vectors contains a part of dimension at least four?",
+      "title": "Quadratic APN maps with nonclassical Walsh spectra in arbitrarily large dimensions"
+    },
+    "zh": {
+      "contribution": "形式化目标使用差分纤维刻画几乎完美非线性，用双线性极化刻画二次性，并用某个非零分量的极化根空间至少含十六个向量刻画非经典谱。",
+      "credit": "Sophie Hannah Bénéteau、Nicolas Goluboff、Lukas Kölsch 和 Divyesh Vaghasiya 在所引论文第十四页陈述这个问题，并给出等价的向量空间分割表述。该段称这是已知的研究问题，未指明最初提出者。",
+      "motivation": "论文指出，当时已知的偶数维二次几乎完美非线性映射无限族都具有经典沃尔什谱。本题问具有非经典谱的这种映射能否出现在无界的偶数维数中。",
+      "statement": "对每个 $N\\in\\mathbb N$，是否都存在偶数维数 $n>N$ 和一个二次几乎完美非线性（APN）映射 $F\\colon\\mathbb F_2^n\\to\\mathbb F_2^n$，使其沃尔什谱为非经典谱？等价地，能否在任意大的偶数维中找到这样的映射，使其关联的非零输入向量分割中至少有一个部分的维数不小于四？",
+      "title": "任意大偶数维中具有非经典沃尔什谱的二次 APN 映射"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054707-61E7-NonclassicalWalshSpectraInArbitrarilyLargeDimensions",
+  "review_scope": {
+    "boundary_cases": "Strict inequality makes the dimension positive even at the zero threshold. The APN test excludes the zero direction, and the witness excludes the zero component. Dimension below four cannot satisfy the radical size condition.",
+    "correspondence": {
+      "conclusion": "For every natural threshold a qualifying map exists in a strictly greater even dimension and has a nonzero component whose radical contains at least sixteen vectors.",
+      "correspondence": "Even-dimensional positive partition parts have dimension at least two. A part of dimension at least four is equivalent to a departure from the classical amplitude distribution, by the amplitude and packing results.",
+      "definitions": "Page one gives differential uniformity, scalar components and Walsh amplitudes. The quadratic convention and the associated polar radical are rendered using bilinear maps and linear functionals over the field of two elements.",
+      "hypotheses": "Use self-maps on even-dimensional binary spaces. All derivative fibers in nonzero directions have at most two inputs, and the normalized polarization is bilinear.",
+      "reviewer": "site-review-Y0GWPWaOOCuu7XAYANek0SDFnE2rl5sx74k8Z7ts10c",
+      "scope": "The proposition records the positive existence direction of the independent infinite-family question. A negative solution would negate this same unbounded existence claim.",
+      "source_statement": "Section Six, page fourteen, immediately after Open Problem Six dot Four, asks for an infinite family of quadratic APN maps with nonclassical Walsh spectrum."
+    },
+    "dependencies": "Source justification uses Definitions One dot One through One dot Three, Example One dot Four, Theorems Two dot Three and Two dot Four, Corollary Two dot Seven and the packing count in Theorem Two dot Eight. The frozen statement imports Mathlib.",
+    "domains": "The map acts from a finite-dimensional vector space over the field of two elements to itself. The component index is in the dual of the codomain.",
+    "nonvacuity": "Even dimensions are unbounded and each dimension supports finitely many self-maps. The source lists fixed-dimensional nonclassical examples, so the open requirement is the availability of witnesses beyond every threshold.",
+    "preparer": "site-publication-45e22e9f3a1adf1d936b3950d7882166590b2632",
+    "reviewer": "site-review-Y0GWPWaOOCuu7XAYANek0SDFnE2rl5sx74k8Z7ts10c",
+    "source_sha256": "8870c2f4396ef8c88d3572a1258e1676a4d3a1f99ce94398307452c011b8df57",
+    "target_digest": "50bb5a58c1be728dca1f4546af257c73555a68f38cfa7617688af4432fde5848"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sophie Hannah Bénéteau",
+      "Nicolas Goluboff",
+      "Lukas Kölsch",
+      "Divyesh Vaghasiya"
+    ],
+    "locator": "Section Six, page fourteen, the unnumbered paragraph immediately following Open Problem Six dot Four.",
+    "path": "README.md",
+    "prior_credit": "Bénéteau, Goluboff, Kölsch, and Vaghasiya record the question as well known and give its equivalent formulation using vector space partitions. The cited passage leaves the earliest formulation unspecified.",
+    "revision": "45e22e9f3a1adf1d936b3950d7882166590b2632",
+    "sha256": "8870c2f4396ef8c88d3572a1258e1676a4d3a1f99ce94398307452c011b8df57"
+  },
+  "source_digest": "8870c2f4396ef8c88d3572a1258e1676a4d3a1f99ce94398307452c011b8df57",
+  "sources": {
+    "README.md": {
+      "sha256": "8870c2f4396ef8c88d3572a1258e1676a4d3a1f99ce94398307452c011b8df57"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, ∃ k : ℕ, N < 2 * k ∧\n    (let V := Fin (2 * k) → ZMod 2\n     ∃ (F : V → V) (B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] V),\n       (∀ x y : V, B x y = F (x + y) + F x + F y + F 0) ∧\n       (∀ a : V, a ≠ 0 → ∀ z : V,\n         Nat.card {x : V // F (x + a) + F x = z} ≤ 2) ∧\n       ∃ b : V →ₗ[ZMod 2] ZMod 2, b ≠ 0 ∧\n         16 ≤ Nat.card {a : V // ∀ x : V, b (B a x) = 0})\n",
+    "state": "preparing",
+    "target_digest": "50bb5a58c1be728dca1f4546af257c73555a68f38cfa7617688af4432fde5848"
+  },
+  "target_id": "proposition"
+}
